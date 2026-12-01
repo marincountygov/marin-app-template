@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.23
+
+- The starter is on App Shell 2.12.0, and `docs/development.md` says to put `data-loading` on a block that data fills. Why: content that arrived later pushed the page in five apps.
+
 ## 2.0.22
 
 - The starter is on App Shell 2.11.1: a visually hidden heading gets no `#` link.
