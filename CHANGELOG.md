@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.22
+
+- The starter is on App Shell 2.11.1: a visually hidden heading gets no `#` link.
+
 ## 2.0.21
 
 - The starter is on App Shell 2.11.0 and `scripts/check.sh` runs `audit-a11y.py`. `main` has `tabindex="-1"` in the HTML. `docs/development.md` has a new "Accessibility and loading" section, and an app may now write its own `#app-status-message` when people need to read it (the one the shell adds is hidden). Why: Lighthouse found skipped headings, a field with no name, a missing main landmark and pages that jumped as they loaded, and a new app should start without them.
