@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.26
+
+- `docs/development.md` "Accessibility and loading": the rule for large data is now to put the first items in the page when it is built, not to fetch a small preview file first. Why: Marin Mentions scored 67 to 69 on PageSpeed with a preview file and 99 to 100 with cards in the page.
+
 ## 2.0.25
 
 - The starter is on App Shell 2.12.3, and `docs/development.md` "Accessibility and loading" adds two rules: large data comes after the first content, and a library loads when its feature is used (with `defer` for the rest). Why: Marin Mentions scored 67 with a preview that was requested together with the full file, and five apps loaded libraries most visitors never used.
