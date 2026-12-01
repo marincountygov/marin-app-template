@@ -57,6 +57,8 @@ Put app-specific JavaScript in `assets/app.js`. With both scripts deferred in th
 - **Keep the page in `main#main`**, including a sign-in or other screen that replaces it.
 - **Status messages:** the shell adds a visually hidden `#app-status-message`, enough for screen reader announcements. If people need to read the messages, write the element yourself, first in `main`: `<div id="app-status-message" role="status" aria-live="polite"></div>`.
 - **Do not move the page after it appears.** Keep a place for anything a script shows above other content. The shell keeps `main` at least a screen tall; a block that data fills, with more after it inside `main`, carries `data-loading` until it is filled or has failed (App Shell 2.12.0 and later).
+- **Do not make controls wait for slow data.** Show them at once, mark what needs the data with a dash or "Loading {app name}…", and keep the error and retry screen.
+- **Draw a long list a batch at a time** (100, then "Show more (100 of 1,455 left)"; `marin-ui/docs/components.md`, "Long lists: Show more"), and write a card's detail when it is opened. A card list under the page title has a visually hidden `h2` above it; `audit-a11y.py` lists one that does not.
 - **Link style sheets from the HTML.** An `@import` is fetched only after the sheet that holds it.
 
 Before release, run PageSpeed Insights on phone and desktop: layout shift below 0.1.
