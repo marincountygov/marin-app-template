@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.25
+
+- The starter is on App Shell 2.12.3, and `docs/development.md` "Accessibility and loading" adds two rules: large data comes after the first content, and a library loads when its feature is used (with `defer` for the rest). Why: Marin Mentions scored 67 with a preview that was requested together with the full file, and five apps loaded libraries most visitors never used.
+
 ## 2.0.24
 
 - The starter is on App Shell 2.12.2, and `docs/development.md` "Accessibility and loading" adds three rules: controls do not wait for slow data, a long list is drawn a batch at a time with one Show more wording, and a card list under the page title has a visually hidden `h2`. Why: Marin Mentions drew 168,000 elements and could not be scored, Marin Meeting Meter waited 13 seconds for data before it showed anything, and Marin Software scored 98 for a missing heading.
