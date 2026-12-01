@@ -44,9 +44,22 @@ Replace the starter workflow and edit the inert content templates:
 
 Do not include another About/Accessibility H2 or the standard Related information list in those templates; the shell supplies them. Optional `data-security-intro` and `data-updates-intro` templates add app-specific context without taking ownership of those sections. The header's `data-icon` template supplies the app icon.
 
-The shell owns the header, menus, identity home link, footer, standard section containers, skip link, and `#app-status-message`. Do not duplicate those IDs or hand-author replacement shell markup. Header navigation remains About and Updates; the footer also includes Security and Accessibility. Clicking the header identity follows `./`, reloading the default view rather than preserving in-memory workflow state.
+The shell owns the header, menus, identity home link, footer, standard section containers, and skip link. Do not duplicate those IDs or hand-author replacement shell markup. The header holds only the app's own tabs; the footer includes About, Security, Accessibility, Tech, and Updates. Clicking the header identity follows `./`, reloading the default view rather than preserving in-memory workflow state.
 
 Put app-specific JavaScript in `assets/app.js`. With both scripts deferred in the documented order, the shell's initial setup has completed before the application's `DOMContentLoaded` handler runs. Scope new styles to the app's workflow or a unique class prefix. Use the shell's existing tokens and components; do not override `.app-header`, `.app-footer`, `.marinos-banner`, or their internal layout in app CSS.
+
+### Accessibility and loading
+
+`scripts/check.sh` runs `vendor/marinos/audit-a11y.py`. It reads the app's files, so also check anything a script adds.
+
+- **Headings go one level at a time.** The header draws the h1, so the first heading in the content is an `h2`. A card title takes the level the page needs; `h2` and `h3` card titles look the same in the shared grids.
+- **Every form field has a name**, including a file input hidden with a class (add `aria-label`).
+- **Keep the page in `main#main`**, including a sign-in or other screen that replaces it.
+- **Status messages:** the shell adds a visually hidden `#app-status-message`, enough for screen reader announcements. If people need to read the messages, write the element yourself, first in `main`: `<div id="app-status-message" role="status" aria-live="polite"></div>`.
+- **Do not move the page after it appears.** Keep a place for anything a script shows above other content.
+- **Link style sheets from the HTML.** An `@import` is fetched only after the sheet that holds it.
+
+Before release, run PageSpeed Insights on phone and desktop: layout shift below 0.1.
 
 ## Updating the shell
 

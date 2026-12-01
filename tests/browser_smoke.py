@@ -201,6 +201,8 @@ def run(screenshots: Path | None, in_memory: bool = False) -> None:
             require(page.locator("#main").get_attribute("tabindex") == "-1", "Main lacks focus support")
             require(page.locator("#app-status-message").get_attribute("aria-live") == "polite",
                     "Live status region is missing")
+            require(page.locator("#app-status-message").evaluate("e => e.getBoundingClientRect().height") <= 1,
+                    "The status line the shell adds should take no room")
             require(page.locator("#app-nav a").count() == 0,
                     "The header holds only the app's own tabs; About and Updates are in the footer")
             require(not page.locator("#menu-toggle").is_visible(), "An app with no tabs of its own has no Menu button")
