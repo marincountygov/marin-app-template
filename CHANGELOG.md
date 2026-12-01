@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.21
+
+- The starter is on App Shell 2.11.0 and `scripts/check.sh` runs `audit-a11y.py`. `main` has `tabindex="-1"` in the HTML. `docs/development.md` has a new "Accessibility and loading" section, and an app may now write its own `#app-status-message` when people need to read it (the one the shell adds is hidden). Why: Lighthouse found skipped headings, a field with no name, a missing main landmark and pages that jumped as they loaded, and a new app should start without them.
+
 ## 2.0.20
 
 - `docs/development.md` has a new "Home page" section. It says an app whose home page lists things keeps the starter's `main.container.app-main`, puts `.home-search` first and the cards in `.directory-grid` of `.app-card.directory-card`, and writes none of that CSS (App Shell 2.10.0 and later). Why: Marin OS, Marin Docs and Marin Pulse each had their own copy and sat 8px apart, and the layout is now shared, so a new app should start from it.
