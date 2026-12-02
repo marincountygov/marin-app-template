@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.28
+
+- `index.html` has a comment above the footer that names `feedback-url` (the app's own feedback form) and `app-url` (a page below the home page). Why: the settings existed since App Shell 2.14.0 but nothing in the starter showed them.
+
 ## 2.0.27
 
 - The starter is on App Shell 2.14.1 and has no `<marin-app-feedback>` tag: the footer draws the feedback link. `docs/development.md` names `feedback-url` (an app's own form) and `app-url` (pages below the home page). Why: the shell now shows one bordered "Share your {app name} feedback" link above the footer border, not a floating button. **Existing apps:** remove the tag and install shell 2.14.1; `tests/validate_template.py` no longer expects it.
