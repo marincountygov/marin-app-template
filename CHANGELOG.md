@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.29
+
+- The starter is on App Shell 2.16.2, and `scripts/check.sh` runs `audit-header.py` next to `audit-footer.py`. A page below the home page sets `data-app-root` on `<body>`, and the app name links there with no script of its own. Why: every page draws the shared header and footer, and the two audits keep an old header, breadcrumb or footer from coming back.
+
 ## 2.0.28
 
 - `index.html` has a comment above the footer that names `feedback-url` (the app's own feedback form) and `app-url` (a page below the home page). Why: the settings existed since App Shell 2.14.0 but nothing in the starter showed them.
