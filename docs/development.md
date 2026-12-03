@@ -168,13 +168,13 @@ bash scripts/check.sh
 
 Python 3 is required. These checks validate the generated security-meta block and run its offline regression tests, then check the manifest hashes and version pin, component structure, asset order, local assets, metadata syntax within the simple platform block, and removal of the legacy runtime. JavaScript syntax is checked when Node is available; the command explicitly reports when that check is skipped. These checks do not build or modify the vendored release. They also run `vendor/marinos/audit-buttons.py` (it ships with the shell), which fails when a button does not follow the Marin button standard (see `marin-digital-standards/product-design/interaction-design.md`). Build a button as `.action-button` (add `data-icon="name"` for an icon, with `aria-label` and `title`), or `.primary` for the one main action of a screen. Mark content that is a button (a calendar event) with `data-button-kind="content"`.
 
-For browser integration checks, install Playwright for the Python interpreter being used, with Chromium available, then run:
+For browser integration checks, install the packages in `tests/requirements.txt` (`python3 -m pip install -r tests/requirements.txt`, then `python3 -m playwright install chromium`), then run:
 
 ```bash
 bash scripts/check.sh --browser
 ```
 
-This option fails rather than silently skipping when its browser dependencies are missing. The browser test uses the real page and assets over localhost under a project-site subpath. External catalog and GitHub responses are fixtures, so the test makes no live external requests and does not verify external service availability. Security JSON is served from this app. Test coverage includes sections, default and direct hash routes, browser history, identity-to-home navigation, keyboard focus, mobile menus, narrow layouts, color modes, and the JavaScript-disabled message. A separate browser security test uses the shipped policy to allow the configured feeds/data images while denying unapproved connections, external scripts, inline scripts/event handlers, and inline style elements. It also checks that cross-origin Referer requests do not expose the app path/query. Expected CSP violations in these intentional negative probes are not normal app failures.
+On GitHub, `.github/workflows/check.yml` runs this in Playwright's container image, which already has Chromium and its system packages. Its tag must match the `playwright` pin in `tests/requirements.txt`; never use `playwright install --with-deps` in a workflow. This option fails rather than silently skipping when its browser dependencies are missing. The browser test uses the real page and assets over localhost under a project-site subpath. External catalog and GitHub responses are fixtures, so the test makes no live external requests and does not verify external service availability. Security JSON is served from this app. Test coverage includes sections, default and direct hash routes, browser history, identity-to-home navigation, keyboard focus, mobile menus, narrow layouts, color modes, and the JavaScript-disabled message. A separate browser security test uses the shipped policy to allow the configured feeds/data images while denying unapproved connections, external scripts, inline scripts/event handlers, and inline style elements. It also checks that cross-origin Referer requests do not expose the app path/query. Expected CSP violations in these intentional negative probes are not normal app failures.
 
 To save optional review screenshots outside the repo:
 
@@ -253,4 +253,4 @@ For agents working on this template, see `AGENTS.md`. Creating an app should als
 
 ## Deployment
 
-`marin.yml` currently names GitHub Pages. Confirm the app's actual Pages source and hosting configuration, then document its deployment procedure here. No workflow files or hosting settings are introduced or changed by this refactor.
+`marin.yml` currently names GitHub Pages. Confirm the app's actual Pages source and hosting configuration, then document its deployment procedure here. The starter's only workflow is `.github/workflows/check.yml`, which runs the checks; it does not deploy.
