@@ -134,7 +134,7 @@ The full markup is "Steps layout" in Marin UI's `docs/components.md`. `marin-spe
 The starter's `<main id="main" class="container app-main">` is already the page every app's home page uses (32px above, 16px at the sides, 72px below). An app whose home page lists what it holds (a directory of apps, the collections of Docs or Pulse) keeps it and adds, in this order:
 
 1. A `<search class="home-search" hidden>` first: the shell's `.search-input-field`, a `.mm-results-summary` with the status line, and a `.home-search__results` that groups results by kind in `.home-search__group`. It stays `hidden` until JavaScript runs.
-2. The cards in `<div class="directory-grid">`, each an `<article class="app-card directory-card">` (a status badge goes in `.directory-card__badges`).
+2. The cards in `<div class="directory-grid">`, each an `<article class="app-card directory-card">` (a status badge goes in `.directory-card__badges`). Never type the cards into the page: list them in `home.json` (checked against `vendor/marinos/home.schema.json`), put `<!-- BEGIN generated home: python3 vendor/marinos/build-home.py . -->` and `<!-- END generated home -->` inside the grid, and run `python3 vendor/marinos/build-home.py .` to write them. `scripts/check.sh` already runs it with `--check` (App Shell 2.17.0 and later).
 
 All of it comes from the shell (App Shell 2.10.0 and later), so write none of this CSS in `assets/app.css`, and do not use `docs-main` or `page` for the home page: those are for a document and sit 8px off from every other app's home page. The full markup is "Home page" in Marin UI's `docs/components.md`. `marin-pulse` is the working example.
 

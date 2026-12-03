@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.30
+
+- The starter is on App Shell 2.17.0, and `scripts/check.sh` runs `build-home.py --check` (it does nothing until the app has a `home.json`). `docs/development.md` says a home page's cards come from `home.json`, never typed into the page. Why: Marin Pulse's and Marin Docs' cards were hand-written and could drift.
+
 ## 2.0.29
 
 - The starter is on App Shell 2.16.2, and `scripts/check.sh` runs `audit-header.py` next to `audit-footer.py`. A page below the home page sets `data-app-root` on `<body>`, and the app name links there with no script of its own. Why: every page draws the shared header and footer, and the two audits keep an old header, breadcrumb or footer from coming back.
