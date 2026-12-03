@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.32
+
+- Add `.github/workflows/check.yml` and `tests/requirements.txt`. The check runs `bash scripts/check.sh --browser` in Playwright's container (`mcr.microsoft.com/playwright/python`, the same version as the `playwright` pin) with a 20-minute limit. Why: `playwright install --with-deps chromium` downloads Chromium's system packages from the Ubuntu mirror, which once took over 10 minutes and left the check hanging. When you change the `playwright` pin, change the container tag to match.
+
 ## 2.0.31
 
 - The starter is on App Shell 2.18.0. Its header check asks the home page's browser tab title to end in " | Marin County"; the starter's title already does (`APP_NAME | Marin County`).
