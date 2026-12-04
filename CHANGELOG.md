@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.36
+
+- The starter is on App Shell 2.22.0: Sort buttons come from the shell's `<marin-sort>`, which keeps the order in the address and tells screen readers when it changes, and table headers sort with no code of the app's own.
+
 ## 2.0.35
 
 - The starter is on App Shell 2.21.2: an app can name its own action formats ("CSV, Programs"), a format can say what to do when it cannot be made yet, and copied page text leaves the action buttons out.
