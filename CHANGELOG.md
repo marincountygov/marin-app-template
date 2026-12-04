@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.35
+
+- The starter is on App Shell 2.21.2: an app can name its own action formats ("CSV, Programs"), a format can say what to do when it cannot be made yet, and copied page text leaves the action buttons out.
+
 ## 2.0.34
 
 - The starter is on App Shell 2.21.1. Its page has the shared action buttons below the title (`<marin-actions context="page">`: Share, Bookmark and Print, plus Copy and Download of the start section), in the order Copy, Download, Share, Bookmark, Print, RSS, Expand, 44 pixels square and 8 pixels apart. Menus close when focus leaves them, and tinted states (a focused menu item, a pressed button, the current tab) reach 7:1.
