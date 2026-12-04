@@ -7,6 +7,7 @@ Existing applications do not automatically inherit these changes. Template chang
 ## 2.0.33
 
 - The starter is on App Shell 2.20.0. Every phone, email, file and outside link gets an icon and words that say what it does, and outside links open in the same tab. `scripts/check.sh` runs `audit-links.py`, which lists hand-written "opens in a new tab" words, `target="_blank"` on outside links, hand-drawn icons in phone, email and file links, and `tel:` links that are not `+1` and ten digits.
+- `tests/browser_smoke.py` finds the Updates commit by its link name, "Shell integration smoke test (external site)", and checks its icon and that it opens in the same tab. Why: the commit title links to GitHub, so the shell now adds the outside-site words, and the exact text match no longer found it.
 
 ## 2.0.32
 
