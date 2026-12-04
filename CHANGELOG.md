@@ -4,6 +4,11 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.34
+
+- The starter is on App Shell 2.21.1. Its page has the shared action buttons below the title (`<marin-actions context="page">`: Share, Bookmark and Print, plus Copy and Download of the start section), in the order Copy, Download, Share, Bookmark, Print, RSS, Expand, 44 pixels square and 8 pixels apart. Menus close when focus leaves them, and tinted states (a focused menu item, a pressed button, the current tab) reach 7:1.
+- `scripts/check.sh` runs `audit-actions.py`, which lists a page with no page group and any Copy, Download, Share, Bookmark, Print, RSS or Expand button built by hand.
+
 ## 2.0.33
 
 - The starter is on App Shell 2.20.0. Every phone, email, file and outside link gets an icon and words that say what it does, and outside links open in the same tab. `scripts/check.sh` runs `audit-links.py`, which lists hand-written "opens in a new tab" words, `target="_blank"` on outside links, hand-drawn icons in phone, email and file links, and `tel:` links that are not `+1` and ten digits.
