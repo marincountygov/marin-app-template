@@ -10,6 +10,8 @@
 
 ## Getting started
 
+Starting a new project? Follow [marin-new-project](https://github.com/marincountygov/marin-skills/tree/main/marin-new-project): put your source documents in [discovery/](discovery/README.md), then write and approve the spec and plan before you build.
+
 1. **Run locally.** From the repository root, run `python3 -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/`. Use HTTP rather than opening `index.html` with `file://`; the shell fetches security information and optional external data. No application build step or Node runtime is required.
 2. **Customize metadata.** Replace `APP_NAME`, `APP_DESCRIPTION`, `APP_OWNER`, and `APP_REPO` in app-owned files: `index.html`, this README, `marin.yml`, and the owner fields in `security.json`. `APP_REPO` is the GitHub repository slug, or `owner/repo` for the information component's Updates feed. Do not search-and-replace inside `vendor/marinos/`.
 3. **Build the primary task.** Replace the starter `#start` content in `index.html`; keep it as the first `data-tab-section`. Put application behavior in `assets/app.js` and application styles in `assets/app.css`.
@@ -19,7 +21,7 @@
 
 ## Marin App Shell
 
-This starter vendors **Marin App Shell 2.0.0** under `vendor/marinos/`. It is the app's single shared runtime dependency. Its stylesheet includes the Pico baseline, shared design tokens, and shell styling; do not add a separate Pico or old shared-brand stylesheet.
+This starter vendors a Marin App Shell release under `vendor/marinos/`. It is the app's single shared runtime dependency. Its stylesheet includes the Pico baseline, shared design tokens, and shell styling; do not add a separate Pico or old shared-brand stylesheet.
 
 The initial HTML declares five light-DOM web components:
 
@@ -49,12 +51,12 @@ The primary workflow uses `#start`. The shell generates the `#about`, `#security
 
 ```yaml
 platform:
-  shell: 1.12.2
+  shell: X.Y.Z
 ```
 
 That version must match `shellVersion` in `vendor/marinos/manifest.json`. The shell manifest records its Marin UI baseline; apps do not separately synchronize Marin UI or Pico. Keep `project.status` current as the app moves through prototype, active, maintenance, deprecated, or archived states.
 
-`TEMPLATE_VERSION` records the starter version used to create an app. This scaffold is **2.0.0**, reflecting the move from copied shell markup to components. It is provenance, not an ongoing app dependency. Existing apps do not inherit later template changes; normal shared-interface upgrades come from versioned shell releases.
+`TEMPLATE_VERSION` records the starter version used to create an app. It is provenance, not an ongoing app dependency. Existing apps do not inherit later template changes; normal shared-interface upgrades come from versioned shell releases.
 
 ## Security
 
