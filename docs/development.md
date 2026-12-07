@@ -132,6 +132,8 @@ The full markup is "Steps layout" in Marin UI's `docs/components.md`. `marin-spe
 
 ## Home page (only if the app's home page is a list of things)
 
+A home page with a search box has no action buttons: remove the starter page's `<marin-actions>`.
+
 The starter's `<main id="main" class="container app-main">` is already the page every app's home page uses (32px above, 16px at the sides, 72px below). An app whose home page lists what it holds (a directory of apps, the collections of Docs or Pulse) keeps it and adds, in this order:
 
 1. A `<search class="home-search" hidden>` first: the shell's `.search-input-field`, a `.mm-results-summary` with the status line, and a `.home-search__results` that groups results by kind in `.home-search__group`. It stays `hidden` until JavaScript runs.
@@ -156,7 +158,7 @@ When the app does need them, do not design the navigation or the results. Follow
 - **"Citing a document":** a document people quote has Citation in its Copy menu and, beside each numbered section's heading, `<marin-actions context="section">` (Copy with Citation, Share) scoped to that section. Every copy and download function is an item in the Copy or Download menu, never a separate button. Built by the generator and handled by one shared script. Reference: `marin-docs/guides/guide-actions.js`.
 - A document left off the lists is left off the navigation, the cards and every search file.
 
-Every page has its action buttons directly below its title: `<marin-actions context="page">` (App Shell 2.21.0; "Action buttons" in the shell's `docs/components.md`). Do not build a Copy, Download, Share, Bookmark, Print, RSS or Expand button by hand; `audit-actions.py` in `scripts/check.sh` lists one.
+A page has one group of page actions, `<marin-actions context="page">` ("Action buttons" in the shell's `docs/components.md`). On a results page (a filter column beside a list or table with a count line) it goes in the results toolbar, after Sort, with no separate line of buttons at the top. A home page with a search box has none. On any other page it goes directly below the title. A results list offers Sort (`<marin-sort>`) wherever another order helps. Do not build a Copy, Download, Share, Bookmark, Print, RSS or Expand button by hand; `audit-actions.py` in `scripts/check.sh` lists one.
 
 When the app adds these, also take the pages below the home page into the shell (header, footer, no breadcrumb), as `marin-docs` and `marin-budget` do: each sets `data-app-root` on `<body>` (`../` one folder down), so the app name links home, and `title-heading="false"` on its header when it has its own title.
 
