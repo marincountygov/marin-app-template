@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.40
+
+- The development guide uses the shared search, `<marin-search>`, in place of a search box built by hand.
+
 ## 2.0.39
 
 - The development guide says a toolbar holds only its buttons.
