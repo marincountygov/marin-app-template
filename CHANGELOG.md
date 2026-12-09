@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.46
+
+- New apps start on App Shell 3.6.0: the line above a list of results is the shell's `<marin-results>`. Put it above the list and call `setResults(count)` with the count only; `scripts/check.sh` runs `audit-results.py`, which lists a line the app writes itself.
+
 ## 2.0.45
 
 - New apps start on App Shell 3.5.0: Copy and Download offer the same formats everywhere (Markdown wherever there are words, JSON wherever there is data), and a chart copies and downloads its data. Leave `copy` and `download` off a `<marin-actions>` to get them.
