@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.43
+
+- New apps start on App Shell 3.3.0: pages fit narrow screens with large text, and Back returns to the card that was opened.
+
 ## 2.0.42
 
 - New apps start on App Shell 3.1.0, with easier links, cards and Compare.
