@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.45
+
+- New apps start on App Shell 3.5.0: Copy and Download offer the same formats everywhere (Markdown wherever there are words, JSON wherever there is data), and a chart copies and downloads its data. Leave `copy` and `download` off a `<marin-actions>` to get them.
+
 ## 2.0.44
 
 - New apps start on App Shell 3.4.0: the footer shows the app's links first, About first and Data last, with one MarinOS link below them.
