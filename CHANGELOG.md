@@ -4,6 +4,10 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.47
+
+- New apps start on App Shell 3.7.0 and write their description once, as `project.description` in `marin.yml`: a verb first, at most 60 characters, no period. `scripts/check.sh` runs `audit-descriptions.py`, which lists a missing or too-long description, a page with no meta description and a home card that does not match its page.
+
 ## 2.0.46
 
 - New apps start on App Shell 3.6.0: the line above a list of results is the shell's `<marin-results>`. Put it above the list and call `setResults(count)` with the count only; `scripts/check.sh` runs `audit-results.py`, which lists a line the app writes itself.
