@@ -259,4 +259,4 @@ For agents working on this template, see `AGENTS.md`. Creating an app should als
 
 ## Deployment
 
-`marin.yml` currently names GitHub Pages. Confirm the app's actual Pages source and hosting configuration, then document its deployment procedure here. The starter's only workflow is `.github/workflows/check.yml`, which runs the checks; it does not deploy.
+`marin.yml` currently names GitHub Pages. Confirm the app's actual Pages source and hosting configuration, then document its deployment procedure here. The starter has two workflows: `.github/workflows/check.yml` runs the checks, and `.github/workflows/pr-text.yml` checks each pull request's title and `## Updates` points, which show on the Updates page. Neither deploys.
