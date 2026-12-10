@@ -15,6 +15,18 @@ The template vendors a reviewed Marin App Shell release under `vendor/marinos/`.
 - Keep the CSP/referrer meta block static and before resource-loading elements. After a reviewed change to `security.json`, run `python3 scripts/sync-security-meta.py --write`; never inject policies at runtime or claim header-only protection via meta tags.
 - Keep the starter minimal. Add workflow-specific markup and behavior only when creating an actual app, not while maintaining this template.
 
+## Commits and pull requests
+
+The app's Updates page shows each merged pull request: its title, linked to it, and the points under `## Updates` in its body. Write them for the people who use the app (`marin-digital-standards/content-design/release-notes.md`):
+
+- Title: one plain sentence that starts with a verb, 72 characters or less, no period, no `fix:` prefix.
+- Body: only `## Updates` and 1 to 5 points, each one short sentence about what a reader will notice.
+- No file names, version numbers, code or build words. No mention of AI tools or attribution lines.
+- Write the commit message the same way: the title, a blank line, then the same points.
+- The compare link that opens the pull request carries the title and body: `?expand=1&title=…&body=…`.
+
+`.github/workflows/pr-text.yml` runs `vendor/marinos/audit-pr-text.py` on every pull request. A failure shows on the pull request but does not block the merge. To check before pushing: `python3 vendor/marinos/audit-pr-text.py --title "…" --body-file body.md`.
+
 ## Before finishing
 
 Bump `TEMPLATE_VERSION` and add a changelog entry for changes that affect newly created apps. This is separate from the shell dependency version. Run `bash scripts/check.sh` and, when available, `bash scripts/check.sh --browser`; report any checks not performed. Review keyboard navigation, reflow, and light/dark appearance.

@@ -4,6 +4,12 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.48
+
+- New apps start on App Shell 3.8.0. The Updates page lists merged pull requests, 10 at a time up to 100.
+- The pull request template is only the `## Updates` list, and `.github/workflows/pr-text.yml` checks every pull request's title and points against the release notes standard. A failure shows on the pull request but does not block the merge. `AGENTS.md` says how to write commits and pull requests.
+- The browser tests fake GitHub's pull requests in place of its commits.
+
 ## 2.0.47
 
 - New apps start on App Shell 3.7.0 and write their description once, as `project.description` in `marin.yml`: a verb first, at most 60 characters, no period. `scripts/check.sh` runs `audit-descriptions.py`, which lists a missing or too-long description, a page with no meta description and a home card that does not match its page.
