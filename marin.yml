@@ -2,6 +2,9 @@ schema: 1
 
 project:
   name: APP_NAME
+  # A verb first, at most 60 characters, no period: "Make a QR code for a County website".
+  # Written only here; vendor/marinos/audit-descriptions.py . --fix copies it into the page.
+  description: APP_DESCRIPTION
   repo: APP_REPO
   type: app
   owner: APP_OWNER
@@ -9,7 +12,7 @@ project:
   status: alpha
 
 platform:
-  shell: 3.6.0
+  shell: 3.7.0
 
 deployment:
   target: github-pages
