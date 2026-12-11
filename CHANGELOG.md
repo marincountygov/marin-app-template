@@ -4,6 +4,12 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.49
+
+- `.github/workflows/shared-checks.yml` runs two checks from `marin-app-shell` on every pull request: outside code must be on the approved list, and axe-core scans the app's pages in light and dark. `scripts/check.sh` runs the first one too.
+- `AGENTS.md` says to stop and file a request before adding outside code.
+- Workflows use Node 24, and GitHub Actions are pinned to exact commits.
+
 ## 2.0.48
 
 - New apps start on App Shell 3.8.0. The Updates page lists merged pull requests, 10 at a time up to 100.
