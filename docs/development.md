@@ -182,6 +182,11 @@ bash scripts/check.sh --browser
 
 On GitHub, `.github/workflows/check.yml` runs this in Playwright's container image, which already has Chromium and its system packages. Its tag must match the `playwright` pin in `tests/requirements.txt`; never use `playwright install --with-deps` in a workflow. This option fails rather than silently skipping when its browser dependencies are missing. The browser test uses the real page and assets over localhost under a project-site subpath. External catalog and GitHub responses are fixtures, so the test makes no live external requests and does not verify external service availability. Security JSON is served from this app. Test coverage includes sections, default and direct hash routes, browser history, identity-to-home navigation, keyboard focus, mobile menus, narrow layouts, color modes, and the JavaScript-disabled message. A separate browser security test uses the shipped policy to allow the configured feeds/data images while denying unapproved connections, external scripts, inline scripts/event handlers, and inline style elements. It also checks that cross-origin Referer requests do not expose the app path/query. Expected CSP violations in these intentional negative probes are not normal app failures.
 
+`.github/workflows/shared-checks.yml` runs two more checks on every pull request. They live in `marin-app-shell`, so they stay current without a change here:
+
+- **Dependencies:** every library, package, font, GitHub Action, container and outside host must be on `marin-digital-standards/security/approved-dependencies.json`. `scripts/check.sh` runs it too when both repos are next to this one. To add something, file a request first (`marin-digital-standards/security/dependencies.md`).
+- **Accessibility:** axe-core opens the app's pages in light and dark. To run it yourself: `python3 ../marin-app-shell/scripts/scan-a11y.py .`
+
 To save optional review screenshots outside the repo:
 
 ```bash
