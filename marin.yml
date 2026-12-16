@@ -12,11 +12,11 @@ project:
   status: alpha
 
 platform:
-  shell: 3.13.0
+  shell: 3.15.0
 
 deployment:
   target: github-pages
-  url: https://marincountygov.github.io/APP_REPO/
+  url: APP_URL
 
 # Declare whether the deployed app uses AI (not tools used to build it), then
 # uncomment. Until declared, the Tech page says "Not documented".

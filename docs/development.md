@@ -227,9 +227,11 @@ The emitter uses Python's standard library, makes no network requests, and edits
 The supplied internal profile has been adjusted explicitly for the enabled shell features:
 
 ```text
-connect-src 'self' https://marincountygov.github.io/marin-os/catalog.json https://marincountygov.github.io/marin-data/data/
+connect-src 'self' <the catalog's address>catalog.json <the marin-data entry's address>data/
 img-src 'self' data:
 ```
+
+Install writes both addresses from the MarinOS catalog copy the shell ships (`vendor/marinos/sites.json`); never type them.
 
 The two MarinOS addresses are path-scoped rather than allowing every resource on that external origin: the catalog feeds the banner menu, and the data address (its trailing `/` covers every file under it) feeds the Accessibility section's score, the Tech section and Updates, which reads `updates/<repo>.json`, saved every day by marin-data. Without it, those sections show "couldn't load" on the deployed app. No visitor's browser calls GitHub. Same-origin requests cover the app's `security.json`. `data:` is allowed for images only, supporting the current SVG favicon and Pico's embedded control icons. The external feeds are also recorded in `data.externalDataSources`. These are request destinations, not permission for external JavaScript.
 
@@ -265,3 +267,14 @@ For agents working on this template, see `AGENTS.md`. Creating an app should als
 ## Deployment
 
 `marin.yml` currently names GitHub Pages. Confirm the app's actual Pages source and hosting configuration, then document its deployment procedure here. The starter has two workflows: `.github/workflows/check.yml` runs the checks, and `.github/workflows/pr-text.yml` checks each pull request's title and `## Updates` points, which show on the Updates page. Neither deploys.
+
+## Other MarinOS addresses
+
+Every MarinOS site's address is its entry in `marin-os/catalog.json`, so a site can move by changing that entry. Never type another site's address into the app:
+
+- Code reads another site's address with `window.marinSite("<catalog id>")`, and the data address with `window.marinDataUrl`.
+- A link to another site in a page names it: `<a href="../marin-anonymizer/" data-marin-site="marin-anonymizer">`. The shell points it at the catalog address.
+- A script that builds pages or data with other sites' addresses reads them from `vendor/marinos/sites.json`, and `marin.yml` lists what it builds as `platform.catalog-built`. Build again after installing a new shell.
+- Tests read addresses from `vendor/marinos/sites.json` too.
+
+`marin.yml`'s `deployment.url` is the app's own address, the same as its catalog entry. `scripts/check.sh` runs `audit-hosts.py`, which fails on a MarinOS address written by hand.
