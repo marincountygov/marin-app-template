@@ -2,7 +2,7 @@
 
 ## Architecture
 
-This is the starting scaffold for new MarinOS apps, not a production app. App-owned files retain `APP_NAME`, `APP_DESCRIPTION`, `APP_OWNER`, and `APP_REPO` placeholders. Do not replace them while maintaining the template.
+This is the starting scaffold for new MarinOS apps, not a production app. App-owned files retain `APP_NAME`, `APP_DESCRIPTION`, `APP_OWNER`, `APP_REPO` and `APP_URL` placeholders. Do not replace them while maintaining the template.
 
 The template vendors a reviewed Marin App Shell release under `vendor/marinos/`. `platform.shell` in `marin.yml` must match `vendor/marinos/manifest.json`. The shell owns the five web components, shared styling, navigation, standard information-section containers, skip link, and live-status infrastructure. Its distribution already includes the shared Pico/Marin UI baseline.
 

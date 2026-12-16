@@ -4,6 +4,13 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.50
+
+- App Shell 3.15.0. `scripts/check.sh` runs `audit-hosts.py`, which fails on a MarinOS address written by hand.
+- `marin.yml`'s `deployment.url` is the `APP_URL` placeholder: the app's address as its catalog entry gives it.
+- `docs/development.md` has "Other MarinOS addresses": read them with `window.marinSite(id)`, link with `data-marin-site`, and build from `vendor/marinos/sites.json` with `platform.catalog-built`. The content policy example names no address; install writes it.
+- The browser tests read MarinOS addresses from `vendor/marinos/sites.json`.
+
 ## 2.0.49
 
 - `.github/workflows/shared-checks.yml` runs two checks from `marin-app-shell` on every pull request: outside code must be on the approved list, and axe-core scans the app's pages in light and dark. `scripts/check.sh` runs the first one too.
