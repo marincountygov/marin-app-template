@@ -6,6 +6,10 @@
 // Add application state, data loading, calculations, and workflow interactions
 // here. Do not reimplement the shared shell or edit vendor/marinos/.
 
+// Every word the app shows comes from text.json: write marinText('page.start.heading') in a script, never the words.
 document.addEventListener('DOMContentLoaded', () => {
   // Start the app-specific workflow here. The shell's initial setup is complete.
+  // When the app is ready, hide the loading line.
+  const loading = document.getElementById('app-loading');
+  if (loading) loading.hidden = true;
 });

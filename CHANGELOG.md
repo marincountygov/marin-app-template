@@ -4,6 +4,13 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.52
+
+- App Shell 3.18.0. Every word in the starter page comes from a word list: the shell's standard no-JavaScript line (`page.noscript`) and loading line (`page.loading`), and the app's own starter words in `text.json`. The page names keys (`data-text`) and `build-text.py` writes the words in; the head has the `generated text` lines for the app's list.
+- `assets/app.js` hides the loading line when the app is ready.
+- `scripts/check.sh` runs `build-text.py --check` and `audit-text.py --fail`. The template types no words, so the audit is strict from the start.
+- `docs/development.md` has "Words": keys, slots, the extra line an app may add under the no-JavaScript and loading lines, tab lists from `tabs.json`, and the audit.
+
 ## 2.0.51
 
 - App Shell 3.16.3. New apps can be added to a home screen and used offline: `marin.yml` has a commented-out `pwa:` block, to turn on once the `APP_` placeholders are filled in, with the offline mode picked in the spec.

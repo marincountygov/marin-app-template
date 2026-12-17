@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "lang": "en",
+  "text": {
+    "page.start.heading": "Start the primary task",
+    "page.start.text": {
+      "text": "Replace this content with the APP_NAME workflow.",
+      "note": "Starter words: replace every entry in this file with the app's own."
+    },
+    "page.about.text": "Add task-specific and about info here.",
+    "page.accessibility.text": "Document accessibility support, known issues, and how users can report an accessibility problem."
+  }
+}
