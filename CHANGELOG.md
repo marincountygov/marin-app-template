@@ -4,6 +4,13 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.51
+
+- App Shell 3.16.3. New apps can be added to a home screen and used offline: `marin.yml` has a commented-out `pwa:` block, to turn on once the `APP_` placeholders are filled in, with the offline mode picked in the spec.
+- `catalog-entry.json` is the app's catalog entry, with a starter icon. The shell draws the home-screen icons from it.
+- `scripts/check.sh` runs `audit-pwa.py`, and with `--browser` the shared install and offline test once `pwa:` is on.
+- `docs/development.md` has "Home screen and offline": the three modes, the steps to turn it on, and how an app's own test that blocks a file works with the worker.
+
 ## 2.0.50
 
 - App Shell 3.15.0. `scripts/check.sh` runs `audit-hosts.py`, which fails on a MarinOS address written by hand.
