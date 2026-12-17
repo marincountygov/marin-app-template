@@ -163,6 +163,9 @@ def main() -> None:
     require(any(attrs.get("rel") == "icon" and str(attrs.get("href", "")).startswith("data:image/svg+xml")
                 for attrs in doc.nodes("link")), "Keep the inline SVG favicon")
     require(bool(doc.nodes("noscript")), "Keep a JavaScript-disabled message")
+    require('data-text="page.noscript"' in html, "The JavaScript-disabled message is the shell's page.noscript line")
+    require('data-text="page.loading"' in html, "The loading line is the shell's page.loading line")
+    require((ROOT / "text.json").is_file(), "Keep text.json, the app's word list")
 
     styles = [attrs.get("href") for attrs in doc.nodes("link") if attrs.get("rel") == "stylesheet"]
     require(styles[:2] == ["vendor/marinos/marinos.css", "assets/app.css"], "Incorrect stylesheet order")
@@ -173,6 +176,8 @@ def main() -> None:
     require(sources.index("vendor/marinos/marinos.js") < sources.index("assets/app.js"),
             "The shell must load before the app")
     for attrs in scripts:
+        if attrs.get("type") == "application/json":
+            continue  # data, not code: the app's word list that build-text.py writes (id="marin-text")
         require("defer" in attrs and "async" not in attrs, "Keep ordered deferred scripts")
     for relative in styles + sources + [info.get("security-src", "security.json")]:
         if relative and not re.match(r"(?:[a-z]+:|//)", relative, re.I):

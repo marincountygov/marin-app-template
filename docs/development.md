@@ -130,6 +130,19 @@ When the app does need it, never write the step list, the "Step 2 of 6" line, th
 
 The full markup is "Steps layout" in Marin UI's `docs/components.md`. `marin-chat` is the working example of a guided process, and `marin-magic` of steps the app marks itself.
 
+## Words
+
+Every word a person sees comes from a word list, never from the page or a script (App Shell 3.18.0 and later; marin-digital-standards `product-design/schema-first.md`). The shell's list holds the words every app shares; the app's own are in `text.json`, checked against `vendor/marinos/text.schema.json`. The starter's entries are placeholders: replace each with the app's own.
+
+- **In the page,** an element names its key and holds nothing: `<h2 data-text="page.start.heading"></h2>`. Attributes use `data-text-aria-label`, `data-text-title`, `data-text-alt` and `data-text-placeholder`. Run `python3 vendor/marinos/build-text.py .` after changing `text.json` or the page; it writes the words in, so they show with no script. `scripts/check.sh` runs it with `--check`.
+- **In a script,** `marinText("status.saved")`, with slots and a count when the words need them: `marinText("status.files", { count })`.
+- **Keys** start with where the words show: `page`, `tabs`, `form`, `action`, `status`, `error`, `empty`. Labels, tabs and buttons have no period and are in sentence case.
+- **The no-JavaScript and loading lines** are the shell's (`page.noscript`, `page.loading`); keep them. If the app's people need more, add `page.noscriptMore` or `page.loadingMore` to `text.json` and a second line under the standard one.
+- **A row of tabs** comes from `tabs.json` (`vendor/marinos/tabs.schema.json`): put `<!-- BEGIN generated tabs: list-id -->` and `<!-- END generated tabs -->` where the tabs go, one `<div id="panel-{id}" role="tabpanel" aria-labelledby="tab-{id}">` per tab, and write no tab code.
+- **The audit.** `scripts/check.sh` runs `python3 vendor/marinos/audit-text.py . --fail`, which fails on words typed into a page, a script or a build script. The template has none, so it runs strict; keep it that way.
+
+The full rules are "Text" and "Tabs" in the shell's `docs/components.md`.
+
 ## Home page (only if the app's home page is a list of things)
 
 A home page with a search box has no action buttons: remove the starter page's `<marin-actions>`.

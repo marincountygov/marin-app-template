@@ -59,6 +59,9 @@ python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-pwa.py" "$ROOT_DIR" --fail
 # A home page that is a grid of cards lists them in home.json; this fails when the page does not match it (App Shell 2.17.0). Without home.json it does nothing.
 python3 "$ROOT_DIR/vendor/marinos/build-home.py" "$ROOT_DIR" --check
+# Words come from text.json and the shell's word list (App Shell 3.18.0): the page must match them, and nothing is typed in.
+python3 "$ROOT_DIR/vendor/marinos/build-text.py" "$ROOT_DIR" --check
+python3 "$ROOT_DIR/vendor/marinos/audit-text.py" "$ROOT_DIR" --fail
 
 if command -v node >/dev/null 2>&1; then
   node --check "$ROOT_DIR/vendor/marinos/marinos.js"

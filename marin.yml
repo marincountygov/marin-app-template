@@ -12,7 +12,7 @@ project:
   status: alpha
 
 platform:
-  shell: 3.17.0
+  shell: 3.18.0
 
 # Home-screen install and offline use (App Shell 3.16.0). Pick offline (none, shell or full) in the spec.
 # After the APP_ placeholders are filled in, uncomment, set the icon in catalog-entry.json and install the
