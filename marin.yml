@@ -12,7 +12,14 @@ project:
   status: alpha
 
 platform:
-  shell: 3.15.0
+  shell: 3.16.3
+
+# Home-screen install and offline use (App Shell 3.16.0). Pick offline (none, shell or full) in the spec.
+# After the APP_ placeholders are filled in, uncomment, set the icon in catalog-entry.json and install the
+# shell again: it writes sw.js, manifest.webmanifest and pwa/. See "Home screen and offline" in docs/development.md.
+# pwa:
+#   install: true
+#   offline: none
 
 deployment:
   target: github-pages

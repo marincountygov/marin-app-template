@@ -164,7 +164,23 @@ A page has one group of page actions, `<marin-actions context="page">` ("Action 
 
 When the app adds these, also take the pages below the home page into the shell (header, footer, no breadcrumb), as `marin-docs` and `marin-budget` do: each sets `data-app-root` on `<body>` (`../` one folder down), so the app name links home, and `title-heading="false"` on its header when it has its own title.
 
-## Test changes
+## Home screen and offline
+
+Every app can be added to a phone's, tablet's or computer's home screen and open in its own window. The App Shell does the work; the app picks one setting in `marin.yml`, during the spec:
+
+- `offline: none`: can be added to a home screen, always needs a connection. For live answers, like chat.
+- `offline: shell`: the pages open offline, and a notice says what needs a connection. For apps that show data from elsewhere.
+- `offline: full`: the app and its own data open offline after one visit. For tools that work on the device, like file converters.
+
+The template ships with the `pwa:` block commented out, because the shell needs the real repository name. Once the `APP_` placeholders are filled in:
+
+1. Uncomment `pwa:` in `marin.yml` and set `offline`. Add `short_name` only if the app name, without "Marin ", is longer than 12 characters.
+2. In `catalog-entry.json`, fill in the same placeholders and replace the starter icon with the app's own (the one in `marin-os/catalog.json`). The home-screen icons are drawn from it.
+3. Install the shell again (see "Updating the shell"). It writes `sw.js`, `manifest.webmanifest` and the icons in `pwa/`. Commit them; never edit them.
+4. Run `bash scripts/check.sh --browser`. `audit-pwa.py` lists any of those files that are missing or out of date, and the browser test checks install, offline and updates.
+
+A browser test of the app's own that blocks a file to check an error message runs that page with the worker off (`browser.new_context(service_workers="block")`), or the worker answers with its saved copy. The full rules are in `marin-app-shell/docs/integration.md`.
+
 
 Run the local, dependency-light checks:
 

@@ -55,6 +55,8 @@ python3 "$ROOT_DIR/vendor/marinos/audit-hosts.py" "$ROOT_DIR" --fail
 python3 "$ROOT_DIR/vendor/marinos/audit-results.py" "$ROOT_DIR" --fail
 # Heading levels, form field names and the main landmark (App Shell 2.11.0); it must list no problems.
 python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
+# Install and offline files (App Shell 3.16.0): sw.js, the manifest and icons must match marin.yml pwa: and the pages.
+python3 "$ROOT_DIR/vendor/marinos/audit-pwa.py" "$ROOT_DIR" --fail
 # A home page that is a grid of cards lists them in home.json; this fails when the page does not match it (App Shell 2.17.0). Without home.json it does nothing.
 python3 "$ROOT_DIR/vendor/marinos/build-home.py" "$ROOT_DIR" --check
 
@@ -69,6 +71,17 @@ fi
 if [[ "$RUN_BROWSER" == 1 ]]; then
   python3 "$ROOT_DIR/tests/browser_smoke.py"
   python3 "$ROOT_DIR/tests/browser_security.py"
+  # Install, offline and updates, shared by every app (App Shell 3.16.2), once marin.yml turns on pwa:.
+  # axe-core comes from the shell next to this repo.
+  if grep -q '^pwa:' "$ROOT_DIR/marin.yml"; then
+    # An empty array is "unbound" under set -u in bash 3.2 (the bash macOS ships), so it is expanded only when it has items.
+    PWA_ARGS=()
+    AXE="$ROOT_DIR/../marin-app-shell/tests/vendor/axe-core/axe.min.js"
+    [[ -f "$AXE" ]] && PWA_ARGS+=(--axe "$AXE")
+    python3 "$ROOT_DIR/vendor/marinos/browser-pwa.py" "$ROOT_DIR" ${PWA_ARGS[@]+"${PWA_ARGS[@]}"}
+  else
+    printf 'SKIP: marin.yml has no pwa: yet; the install and offline browser test did not run.\n'
+  fi
 else
   printf 'SKIP: Browser tests not requested; run with --browser to include them.\n'
 fi
