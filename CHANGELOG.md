@@ -4,6 +4,11 @@ Tracks changes to `marin-app-template` itself — repository structure, starter 
 
 Existing applications do not automatically inherit these changes. Template changes only affect projects created after the change; see `TEMPLATE_VERSION` and the README's "Project manifest and versions" section.
 
+## 2.0.53
+
+- App Shell 3.20.0. `docs/development.md` explains fields from `form.json`: the generated form lines, the shared "required" mark and info button, and `marinFieldError`. It also names `data-text-item` for `<marin-actions>`.
+- `tests/html_fixture.py` keeps the app's word list (`<script type="application/json" id="marin-text">`) when a browser test takes the scripts out of a page, so a test page still has its words.
+
 ## 2.0.52
 
 - App Shell 3.18.0. Every word in the starter page comes from a word list: the shell's standard no-JavaScript line (`page.noscript`) and loading line (`page.loading`), and the app's own starter words in `text.json`. The page names keys (`data-text`) and `build-text.py` writes the words in; the head has the `generated text` lines for the app's list.
